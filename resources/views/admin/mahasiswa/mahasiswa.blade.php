@@ -60,10 +60,23 @@
                         Mahasiswa
                     </a>
 
-                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-700 hover:text-white transition-colors">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                        Guru
-                    </a>
+                <a href="{{ route('admin.guru') }}"
+   class="flex items-center gap-3 px-4 py-3 rounded-lg
+   {{ request()->routeIs('admin.guru')
+        ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/30'
+        : 'text-slate-300 hover:bg-slate-700 hover:text-white transition-colors' }}">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 14l9-5-9-5-9 5 9 5z"/>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 14l9-5-9-5-9 5 9 5z"/>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 14v7"/>
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4.5 10.5v6a1.5 1.5 0 001.5 1.5h12a1.5 1.5 0 001.5-1.5v-6"/>
+    </svg>
+    Guru
+</a>
                     <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-700 hover:text-white transition-colors">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
                         Absensi
@@ -193,12 +206,21 @@
                                                       hover:bg-amber-200 transition-colors">
                                                 <i class="fas fa-edit"></i> Edit
                                             </a>
-                                            <button type="button"
-                                                    class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg
-                                                           bg-red-100 text-red-700 text-xs font-semibold
-                                                           hover:bg-red-200 transition-colors">
-                                                <i class="fas fa-trash-alt"></i> Hapus
-                                            </button>
+                                         <form action="{{ route('admin.mahasiswa.destroy', $item->idMahasiswa) }}"
+      method="POST"
+      class="inline">
+    @csrf
+    @method('DELETE')
+
+    <button type="submit"
+            onclick="return confirm('Yakin ingin menghapus data mahasiswa ini?')"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg
+                   bg-red-100 text-red-700 text-xs font-semibold
+                   hover:bg-red-200 transition-colors">
+        <i class="fas fa-trash-alt"></i>
+        Hapus
+    </button>
+</form>
                                         </div>
                                     </td>
                                 </tr>

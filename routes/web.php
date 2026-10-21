@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Password;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\GuruController;
 
 
 
@@ -145,3 +146,9 @@ Route::get('/mahasiswa/admin', [MahasiswaController::class, 'index'])
 
 Route::get('/{id}/edit',[MahasiswaController::class, 'edit'])->name('admin.mahasiswa.edit');
 Route::put('/{id}/update',[MahasiswaController::class, 'update'])->name('admin.mahasiswa.update');
+Route::delete('/mahasiswa/{id}', [MahasiswaController::class, 'destroy'])
+    ->name('admin.mahasiswa.destroy');
+
+Route::get('/guru/admin', [GuruController::class, 'index'])
+    ->middleware('auth')
+    ->name('admin.guru');

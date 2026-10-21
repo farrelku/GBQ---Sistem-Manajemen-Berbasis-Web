@@ -48,4 +48,15 @@ class MahasiswaController extends Controller
 
         return redirect('/mahasiswa/admin')->with('success', 'Data berhasil diupdate');
     }
+
+      public function destroy(string $id)
+    {
+            $mahasiswa = Mahasiswa::findOrFail($id);
+
+    $mahasiswa->delete();
+
+    return redirect()
+        ->route('admin.mahasiswa')
+        ->with('success', 'Data mahasiswa berhasil dihapus.');
+    }
 }
