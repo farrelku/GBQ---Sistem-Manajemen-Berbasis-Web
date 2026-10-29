@@ -26,13 +26,11 @@
         <!-- ================= SIDEBAR ================= -->
         <aside class="w-64 bg-slate-800 flex flex-col justify-between py-8 shrink-0 shadow-xl">
             <div>
-                <div class="px-6 mb-10 flex items-center gap-3">
-                    <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-                        </svg>
+               <div class="px-6 mb-10 flex items-center gap-3">
+                    <div class="w-12 h-12 flex items-center justify-center">
+                        <img src="{{ asset('logo-gbq.png') }}" alt="Logo Griya Bintang Quran" class="w-full h-full object-contain">
                     </div>
-                    <span class="text-white font-bold text-lg tracking-wide">Griya Bintang Quran</span>
+                    <span class="text-white font-bold text-lg tracking-wide leading-tight">GBQ Extra Academy</span>
                 </div>
 
                 <nav class="flex flex-col gap-1 px-3 text-slate-300 text-sm font-medium">
@@ -57,7 +55,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                   d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
                         </svg>
-                        Mahasiswa
+                        Siswa
                     </a>
 
                 <a href="{{ route('admin.guru') }}"
@@ -120,8 +118,8 @@
             <!-- Header + Search -->
             <div class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
-                    <h1 class="text-2xl font-bold text-slate-800">Data Mahasiswa</h1>
-                    <p class="text-sm text-slate-500 mt-1">Daftar seluruh mahasiswa terdaftar</p>
+                    <h1 class="text-2xl font-bold text-slate-800">Data siswa</h1>
+                    <p class="text-sm text-slate-500 mt-1">Daftar seluruh siswa terdaftar</p>
                 </div>
 
                 <!-- Form Search -->

@@ -42,7 +42,7 @@ class MahasiswaController extends Controller
             'nama' => $request->nama,
             'nim' => $request->nim,
             'alamat' => $request->alamat,
-            'no_hp' => $request->np_hp
+            'no_hp' => $request->no_hp
             
         ]);
 

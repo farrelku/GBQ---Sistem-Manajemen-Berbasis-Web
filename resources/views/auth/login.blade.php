@@ -13,11 +13,9 @@
       <div class="grid md:grid-cols-2">
 
         <!-- ================= ILUSTRASI (KIRI) ================= -->
-        <div class="hidden md:flex flex-col justify-center items-center bg-gradient-to-br from-indigo-600 via-blue-600 to-purple-600 p-10 relative overflow-hidden">
+        <div class="hidden md:flex flex-col justify-center items-center bg-blue-600 p-10 relative overflow-hidden">
           <!-- Ornamen lingkaran -->
-          <div class="absolute -top-16 -left-16 w-48 h-48 bg-white/10 rounded-full"></div>
-          <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-white/10 rounded-full"></div>
-          <div class="absolute top-1/3 right-6 w-20 h-20 bg-white/10 rounded-full"></div>
+          
 
           <!-- Ilustrasi SVG -->
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" class="w-full max-w-sm relative z-10 drop-shadow-xl">
@@ -26,21 +24,21 @@
             <rect x="90" y="70" width="320" height="260" rx="20" fill="#ffffff" opacity="0.9"/>
 
             <!-- Header bar -->
-            <rect x="90" y="70" width="320" height="60" rx="20" fill="#4f46e5"/>
-            <rect x="90" y="110" width="320" height="20" fill="#4f46e5"/>
+            <rect x="90" y="70" width="320" height="60" rx="20" fill="#2563eb"/>
+            <rect x="90" y="110" width="320" height="20" fill="#2563eb"/>
             <circle cx="120" cy="100" r="8" fill="#ffffff" opacity="0.8"/>
             <circle cx="145" cy="100" r="8" fill="#ffffff" opacity="0.6"/>
             <circle cx="170" cy="100" r="8" fill="#ffffff" opacity="0.4"/>
 
             <!-- Avatar -->
-            <circle cx="250" cy="180" r="35" fill="#e0e7ff"/>
-            <circle cx="250" cy="170" r="14" fill="#6366f1"/>
-            <path d="M225 200 Q250 185 275 200 L275 205 Q250 195 225 205 Z" fill="#6366f1"/>
+            <circle cx="250" cy="180" r="35" fill="#dbeafe"/>
+            <circle cx="250" cy="170" r="14" fill="#3b82f6"/>
+            <path d="M225 200 Q250 185 275 200 L275 205 Q250 195 225 205 Z" fill="#3b82f6"/>
 
             <!-- Form lines -->
             <rect x="130" y="235" width="240" height="14" rx="7" fill="#e5e7eb"/>
             <rect x="130" y="260" width="240" height="14" rx="7" fill="#e5e7eb"/>
-            <rect x="130" y="290" width="120" height="26" rx="13" fill="#4f46e5"/>
+            <rect x="130" y="290" width="120" height="26" rx="13" fill="#2563eb"/>
 
             <!-- Floating icons -->
             <g transform="translate(60, 300)">
@@ -57,7 +55,7 @@
             </g>
           </svg>
 
-          <h2 class="text-white text-2xl font-bold mt-6 relative z-10 text-center">Griya Bintang Quran</h2>
+          <h2 class="text-white text-2xl font-bold mt-6 relative z-10 text-center">GBQ Extra Academy</h2>
           <p class="text-white/80 text-sm mt-2 relative z-10 text-center max-w-xs">
             Kelola data akademik dengan mudah, cepat, dan aman dalam satu platform.
           </p>
@@ -68,7 +66,7 @@
 
           <!-- Header -->
           <div class="text-center mb-8">
-            <div class="w-16 h-16 bg-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
               </svg>
@@ -107,7 +105,7 @@
                 value="{{ old('email') }}"
                 placeholder="email"
                 required
-                class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
             </div>
 
@@ -120,7 +118,7 @@
                 name="password"
                 placeholder="••••••••"
                 required
-                class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
               >
             </div>
 
@@ -132,7 +130,7 @@
                 <!-- Admin -->
                 <label class="cursor-pointer">
                   <input type="radio" name="role" value="admin" class="peer sr-only" required>
-                  <div class="text-center py-2.5 px-3 border-2 border-gray-300 rounded-lg text-sm font-medium text-gray-600 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 hover:border-gray-400 transition">
+                  <div class="text-center py-2.5 px-3 border-2 border-gray-300 rounded-lg text-sm font-medium text-gray-600 peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:text-blue-700 hover:border-gray-400 transition">
                     Admin
                   </div>
                 </label>
@@ -140,7 +138,7 @@
                 <!-- Siswa -->
                 <label class="cursor-pointer">
                   <input type="radio" name="role" value="siswa" class="peer sr-only">
-                  <div class="text-center py-2.5 px-3 border-2 border-gray-300 rounded-lg text-sm font-medium text-gray-600 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 hover:border-gray-400 transition">
+                  <div class="text-center py-2.5 px-3 border-2 border-gray-300 rounded-lg text-sm font-medium text-gray-600 peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:text-blue-700 hover:border-gray-400 transition">
                     Siswa
                   </div>
                 </label>
@@ -148,7 +146,7 @@
                 <!-- Guru -->
                 <label class="cursor-pointer">
                   <input type="radio" name="role" value="guru" class="peer sr-only">
-                  <div class="text-center py-2.5 px-3 border-2 border-gray-300 rounded-lg text-sm font-medium text-gray-600 peer-checked:border-indigo-600 peer-checked:bg-indigo-50 peer-checked:text-indigo-700 hover:border-gray-400 transition">
+                  <div class="text-center py-2.5 px-3 border-2 border-gray-300 rounded-lg text-sm font-medium text-gray-600 peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:text-blue-700 hover:border-gray-400 transition">
                     Guru
                   </div>
                 </label>
@@ -159,16 +157,16 @@
             <!-- Remember & Forgot -->
             <div class="flex items-center justify-between text-sm">
               <label class="flex items-center text-gray-600 cursor-pointer">
-                <input type="checkbox" class="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500">
+                <input type="checkbox" class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
                 <span class="ml-2">Ingat saya</span>
               </label>
-              <a href="#" class="text-indigo-600 hover:text-indigo-800 font-medium">Lupa password?</a>
+              <a href="/forgot-password" class="text-blue-600 hover:text-blue-800 font-medium">Lupa password?</a>
             </div>
 
             <!-- Submit -->
             <button
               type="submit"
-              class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-lg transition duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+              class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg transition duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
             >
               Masuk
             </button>
@@ -178,7 +176,7 @@
           <!-- Footer -->
           <p class="text-center text-sm text-gray-500 mt-6">
             Belum punya akun?
-            <a href="{{ route('register') }}" class="text-indigo-600 hover:text-indigo-800 font-medium">
+            <a href="{{ route('register') }}" class="text-blue-600 hover:text-blue-800 font-medium">
               Register
             </a>
           </p>
@@ -188,7 +186,7 @@
     </div>
 
     <p class="text-center text-gray-400 text-xs mt-6">
-      &copy; 2026 Griya Bintang Quran. All rights reserved.
+      &copy; 2026 GBQ Extra Academy. All rights reserved.
     </p>
   </div>
 

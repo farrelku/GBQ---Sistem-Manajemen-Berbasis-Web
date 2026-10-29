@@ -13,7 +13,7 @@
       <div class="grid md:grid-cols-2">
 
         <!-- ================= ILUSTRASI (KIRI) ================= -->
-        <div class="hidden md:flex flex-col justify-center items-center bg-gradient-to-br from-indigo-600 via-blue-600 to-purple-600 p-10 relative overflow-hidden">
+        <div class="hidden md:flex flex-col justify-center items-center bg-blue-600 p-10 relative overflow-hidden">
           <!-- Ornamen lingkaran -->
           <div class="absolute -top-16 -left-16 w-48 h-48 bg-white/10 rounded-full"></div>
           <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-white/10 rounded-full"></div>
@@ -26,16 +26,16 @@
             <rect x="90" y="70" width="320" height="260" rx="20" fill="#ffffff" opacity="0.9"/>
 
             <!-- Header bar -->
-            <rect x="90" y="70" width="320" height="60" rx="20" fill="#4f46e5"/>
-            <rect x="90" y="110" width="320" height="20" fill="#4f46e5"/>
+            <rect x="90" y="70" width="320" height="60" rx="20" fill="#2563EB"/>
+            <rect x="90" y="110" width="320" height="20" fill="#2563EB"/>
 
             <!-- Gembok / Lock icon besar -->
             <g transform="translate(250, 175)">
-              <circle r="42" fill="#e0e7ff"/>
+              <circle r="42" fill="#dbeafe"/>
               <!-- Body gembok -->
-              <rect x="-22" y="-4" width="44" height="34" rx="6" fill="#6366f1"/>
+              <rect x="-22" y="-4" width="44" height="34" rx="6" fill="#2563EB"/>
               <!-- Shackle -->
-              <path d="M-12 -4 V-14 A12 12 0 0 1 12 -14 V-4" stroke="#6366f1" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <path d="M-12 -4 V-14 A12 12 0 0 1 12 -14 V-4" stroke="#2563EB" stroke-width="6" fill="none" stroke-linecap="round"/>
               <!-- Keyhole -->
               <circle cx="0" cy="10" r="5" fill="#ffffff"/>
               <rect x="-2" y="12" width="4" height="8" rx="2" fill="#ffffff"/>
@@ -43,7 +43,7 @@
 
             <!-- Kunci kecil mengambang -->
             <g transform="translate(360, 130)">
-              <circle r="20" fill="#facc15" opacity="0.95"/>
+              <circle r="20" fill="#1DD8A3" opacity="0.95"/>
               <g transform="rotate(45)">
                 <circle cx="-4" cy="0" r="4" fill="none" stroke="#ffffff" stroke-width="2.5"/>
                 <line x1="0" y1="0" x2="10" y2="0" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
@@ -55,11 +55,11 @@
             <!-- Form lines -->
             <rect x="130" y="235" width="240" height="14" rx="7" fill="#e5e7eb"/>
             <rect x="130" y="260" width="240" height="14" rx="7" fill="#e5e7eb"/>
-            <rect x="130" y="290" width="140" height="26" rx="13" fill="#4f46e5"/>
+            <rect x="130" y="290" width="140" height="26" rx="13" fill="#2563EB"/>
 
             <!-- Floating icons -->
             <g transform="translate(60, 300)">
-              <circle r="26" fill="#22c55e" opacity="0.9"/>
+              <circle r="26" fill="#1DD8A3" opacity="0.9"/>
               <path d="M-8 0 L-2 6 L10 -8" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
             </g>
             <g transform="translate(430, 320)">
@@ -79,12 +79,12 @@
 
           <!-- Header -->
           <div class="text-center mb-8">
-            <div class="w-16 h-16 bg-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
               </svg>
             </div>
-            <h1 class="text-2xl font-bold text-gray-800">Reset Password</h1>
+            <h1 class="text-2xl font-bold text-blue-600">Reset Password</h1>
             <p class="text-gray-500 text-sm mt-1">Masukkan email terdaftar Anda</p>
           </div>
 
@@ -126,16 +126,16 @@
                 value="{{ old('email') }}"
                 placeholder=""
                 required
-                class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
+                class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition"
               >
             </div>
 
             <!-- Info box -->
-            <div class="flex items-start gap-3 p-3 bg-indigo-50 border border-indigo-100 rounded-lg">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-indigo-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div class="flex items-start gap-3 p-3 bg-blue-50 border border-blue-100 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <p class="text-xs text-indigo-700">
+              <p class="text-xs text-blue-700">
                 Kami akan mengirimkan link reset password ke email Anda. Pastikan email yang dimasukkan sudah benar.
               </p>
             </div>
@@ -143,7 +143,7 @@
             <!-- Submit -->
             <button
               type="submit"
-              class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-lg transition duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+              class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg transition duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
             >
               Kirim Link Reset
             </button>
@@ -153,7 +153,7 @@
           <!-- Footer -->
           <p class="text-center text-sm text-gray-500 mt-6">
             Ingat password Anda?
-            <a href="{{ route('login') }}" class="text-indigo-600 hover:text-indigo-800 font-medium">
+            <a href="{{ route('login') }}" class="text-blue-600 hover:text-blue-800 font-medium">
               Kembali ke Login
             </a>
           </p>
@@ -163,7 +163,7 @@
     </div>
 
     <p class="text-center text-gray-400 text-xs mt-6">
-      &copy; 2024 Sistem Informasi Sekolah. All rights reserved.
+      &copy; 2026 GBQ Extra Academy. All rights reserved.
     </p>
   </div>
 

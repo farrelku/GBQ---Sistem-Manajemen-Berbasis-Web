@@ -10,8 +10,8 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\GuruController;
-
-
+use App\Models\Guru;
+use App\Models\Mahasiswa;
 
 // Halaman awal
 Route::get('/', function () {
@@ -66,7 +66,13 @@ Route::get('/admin/dashboard', function () {
         abort(403, 'Akses khusus Admin.');
     }
 
-    return view('admin.dashboard');
+    $jumlahMahasiswa = Mahasiswa::count();
+    $jumlahGuru = Guru::count();
+
+    return view('admin.dashboard', compact(
+        'jumlahMahasiswa',
+        'jumlahGuru'
+    ));
 })->middleware('auth')->name('admin.dashboard');
 
 // Logout
@@ -138,7 +144,7 @@ Route::post('/reset-password', function (Request $request) {
 })->middleware('guest')->name('password.update');
 
 
-use App\Models\Mahasiswa;
+
 
 Route::get('/mahasiswa/admin', [MahasiswaController::class, 'index'])
     ->middleware('auth')
