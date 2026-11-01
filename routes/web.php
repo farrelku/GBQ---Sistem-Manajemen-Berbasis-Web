@@ -158,3 +158,15 @@ Route::delete('/mahasiswa/{id}', [MahasiswaController::class, 'destroy'])
 Route::get('/guru/admin', [GuruController::class, 'index'])
     ->middleware('auth')
     ->name('admin.guru');
+
+Route::delete('/guru/{id}', [GuruController::class, 'destroy'])
+    ->middleware('auth')
+    ->name('admin.guru.destroy');
+
+Route::get('/guru/{id}/edit', [GuruController::class, 'edit'])
+    ->middleware('auth')
+    ->name('admin.guru.edit');
+
+Route::put('/guru/{id}/update', [GuruController::class, 'update'])
+    ->middleware('auth')
+    ->name('admin.guru.update');

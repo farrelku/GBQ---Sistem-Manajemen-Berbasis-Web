@@ -28,4 +28,38 @@ class GuruController extends Controller
 
         return view('admin.guru.guru', compact('guru'));
     }
+
+    public function destroy($id)
+{
+    $guru = Guru::findOrFail($id);
+
+    $guru->delete();
+
+    return redirect()
+        ->route('admin.guru')
+        ->with('success', 'Data guru berhasil dihapus.');
+}
+
+public function edit($id)
+{
+    $guru = Guru::with('user')->findOrFail($id);
+
+    return view('admin.guru.edit', compact('guru'));
+}
+
+public function update(Request $request, string $id)
+    {
+        $guru = Guru::findOrFail($id);
+
+        $guru->update([
+
+            'nama' => $request->nama,
+            'email' => $request->email,
+            'matapelajaran' => $request->matapelajaran,
+            'no_telepom' => $request->no_telepon
+            
+        ]);
+
+        return redirect('/guru/admin')->with('success', 'Data berhasil diupdate');
+    }
 }

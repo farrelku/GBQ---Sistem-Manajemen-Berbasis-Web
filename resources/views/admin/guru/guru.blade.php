@@ -237,14 +237,14 @@
                                                                        {{-- Aksi --}}
                                     <td class="px-6 py-4">
                                         <div class="flex items-center justify-center gap-2">
-                                            <a href=""
+                                            <a href="{{ route('admin.guru.edit', $item->idGuru) }}"
                                                class="inline-flex items-center px-3 py-1.5 rounded-lg
                                                       bg-yellow-100 text-yellow-700 text-xs font-semibold
                                                       hover:bg-yellow-200 transition-colors">
                                                 Edit
                                             </a>
 
-                                            <form action=""
+                                            <form action="{{ route('admin.guru.destroy', $item->idGuru) }}" 
                                                   method="POST"
                                                   class="inline">
                                                 @csrf
