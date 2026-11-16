@@ -1,6 +1,7 @@
 
 <?php
 
+use App\Http\Controllers\AbsensiController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
@@ -12,6 +13,7 @@ use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\GuruController;
 use App\Models\Guru;
 use App\Models\Mahasiswa;
+use App\Http\Controllers\TagihanController;
 
 // Halaman awal
 Route::get('/', function () {
@@ -146,14 +148,22 @@ Route::post('/reset-password', function (Request $request) {
 
 
 
-Route::get('/mahasiswa/admin', [MahasiswaController::class, 'index'])
-    ->middleware('auth')
-    ->name('admin.mahasiswa');
+// CRUD MAHASISWA
+Route::middleware('auth')->group(function () {
 
-Route::get('/{id}/edit',[MahasiswaController::class, 'edit'])->name('admin.mahasiswa.edit');
-Route::put('/{id}/update',[MahasiswaController::class, 'update'])->name('admin.mahasiswa.update');
-Route::delete('/mahasiswa/{id}', [MahasiswaController::class, 'destroy'])
-    ->name('admin.mahasiswa.destroy');
+    Route::get('/mahasiswa/admin', [MahasiswaController::class, 'index'])
+        ->name('admin.mahasiswa');
+
+    Route::get('/mahasiswa/{id}/edit', [MahasiswaController::class, 'edit'])
+        ->name('admin.mahasiswa.edit');
+
+    Route::put('/mahasiswa/{id}/update', [MahasiswaController::class, 'update'])
+        ->name('admin.mahasiswa.update');
+
+    Route::delete('/mahasiswa/{id}', [MahasiswaController::class, 'destroy'])
+        ->name('admin.mahasiswa.destroy');
+
+});
 
 Route::get('/guru/admin', [GuruController::class, 'index'])
     ->middleware('auth')
@@ -170,3 +180,39 @@ Route::get('/guru/{id}/edit', [GuruController::class, 'edit'])
 Route::put('/guru/{id}/update', [GuruController::class, 'update'])
     ->middleware('auth')
     ->name('admin.guru.update');
+
+// CRUD ABSENSI
+Route::middleware('auth')->group(function () {
+
+    Route::get('/admin/absensi', [AbsensiController::class, 'index'])
+        ->name('admin.absensi');
+
+    Route::get('/admin/absensi/{id}/edit', [AbsensiController::class, 'edit'])
+        ->name('admin.absensi.edit');
+
+    Route::put('/admin/absensi/{id}', [AbsensiController::class, 'update'])
+        ->name('admin.absensi.update');
+
+    Route::delete('/admin/absensi/{id}', [AbsensiController::class, 'destroy'])
+        ->name('admin.absensi.destroy');
+
+});
+
+// ROUTE TAGIHAN
+Route::get('/tagihan/admin', [TagihanController::class, 'index'])
+    ->name('admin.tagihan.index');
+
+Route::get('/admin/tambah-tagihan', [TagihanController::class, 'create'])
+    ->name('admin.tagihan.create');
+
+Route::post('/admin/tagihan', [TagihanController::class, 'store'])
+    ->name('admin.tagihan.store');
+
+Route::delete('/admin/tagihan/{id}', [TagihanController::class, 'destroy'])
+        ->name('admin.tagihan.destroy');
+
+Route::get('/admin/tagihan/{id}/edit', [TagihanController::class, 'edit'])
+        ->name('admin.tagihan.edit');
+
+Route::put('/admin/tagihan/{id}', [TagihanController::class, 'update'])
+        ->name('admin.tagihan.update');

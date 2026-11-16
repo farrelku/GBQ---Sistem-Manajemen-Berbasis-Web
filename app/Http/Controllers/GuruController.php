@@ -48,18 +48,30 @@ public function edit($id)
 }
 
 public function update(Request $request, string $id)
-    {
-        $guru = Guru::findOrFail($id);
+{
+    $guru = Guru::with('user')->findOrFail($id);
 
-        $guru->update([
+    $request->validate([
+        'nama' => 'required|string|max:100',
+        'email' => 'required|email|max:100|unique:users,email,' . $guru->user->id,
+        'mataPelajaran' => 'required|string|max:100',
+        'noTelepon' => 'nullable|string|max:20',
+    ]);
 
-            'nama' => $request->nama,
-            'email' => $request->email,
-            'matapelajaran' => $request->matapelajaran,
-            'no_telepom' => $request->no_telepon
-            
-        ]);
+    // Update data tabel guru
+    $guru->update([
+        'mataPelajaran' => $request->mataPelajaran,
+        'noTelepon' => $request->noTelepon,
+    ]);
 
-        return redirect('/guru/admin')->with('success', 'Data berhasil diupdate');
-    }
+    // Update data tabel users
+    $guru->user->update([
+        'nama' => $request->nama,
+        'email' => $request->email,
+    ]);
+
+    return redirect()
+        ->route('admin.guru')
+        ->with('success', 'Data guru berhasil diperbarui.');
+}
 }
