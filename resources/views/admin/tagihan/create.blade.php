@@ -178,15 +178,22 @@
 <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
 
 <script>
-
     // Search Mahasiswa berdasarkan Nama dan NIM
     new TomSelect('#idMahasiswa', {
         placeholder: 'Cari nama atau NIM',
-        allowEmptyOption: tru
+        allowEmptyOption: true,   // <-- diperbaiki dari 'tru'
         create: false,
-        maxOptions: 100
+        maxOptions: 100,
+        // Tambahan agar terasa seperti search box
+        searchField: ['text'],    // cari berdasarkan teks opsi (nama - NIM)
+        openOnFocus: true,        // langsung buka + fokus ke input pencarian
+        hideSelected: false,
+        render: {
+            option: function (data, escape) {
+                return '<div>' + escape(data.text) + '</div>';
+            }
+        }
     });
-
 </script>
 
 <script>

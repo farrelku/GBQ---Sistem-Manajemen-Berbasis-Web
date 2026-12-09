@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+=<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -79,24 +79,35 @@
           <form action="{{ route('prosesregister') }}" method="POST" class="space-y-5">
             @csrf
 
+            @if ($errors->any())
+    <div class="bg-red-50 border border-red-300 text-red-700 px-4 py-3 rounded-lg">
+        <p class="font-semibold mb-1">Terjadi kesalahan!</p>
+        <ul class="list-disc pl-5 text-sm">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
             <!-- Pilih Role -->
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-2">Daftar Sebagai</label>
               <div class="grid grid-cols-3 gap-2">
                 <label class="cursor-pointer">
-                  <input type="radio" name="role" value="admin" class="peer sr-only" onchange="updateForm()" checked>
+                  <input type="radio" name="role" value="admin" class="peer sr-only" onchange="updateForm()" {{ old('role') == 'admin' ? 'checked' : '' }} checked>
                   <div class="text-center py-2.5 px-3 border-2 border-gray-300 rounded-lg text-sm font-medium text-gray-600 peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:text-blue-700 hover:border-gray-400 transition">
                     Admin
                   </div>
                 </label>
                 <label class="cursor-pointer">
-                  <input type="radio" name="role" value="guru" class="peer sr-only" onchange="updateForm()">
+                  <input type="radio" name="role" value="guru" class="peer sr-only" onchange="updateForm()" {{ old('role') == 'guru' ? 'checked' : '' }}>
                   <div class="text-center py-2.5 px-3 border-2 border-gray-300 rounded-lg text-sm font-medium text-gray-600 peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:text-blue-700 hover:border-gray-400 transition">
                     Guru
                   </div>
                 </label>
                 <label class="cursor-pointer">
-                  <input type="radio" name="role" value="siswa" class="peer sr-only" onchange="updateForm()">
+                  <input type="radio" name="role" value="siswa" class="peer sr-only" onchange="updateForm()" {{ old('role') == 'siswa' ? 'checked' : '' }}>
                   <div class="text-center py-2.5 px-3 border-2 border-gray-300 rounded-lg text-sm font-medium text-gray-600 peer-checked:border-blue-600 peer-checked:bg-blue-50 peer-checked:text-blue-700 hover:border-gray-400 transition">
                     Siswa
                   </div>
@@ -114,6 +125,7 @@
                 id="nama"
                 name="nama"
                 placeholder="Masukkan nama lengkap"
+                value="{{ old('nama') }}"
                 class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
               >
             </div>
@@ -126,6 +138,7 @@
                 id="email"
                 name="email"
                 placeholder="nama@email.com"
+                value="{{ old('email') }}"
                 required
                 class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
               >
@@ -152,6 +165,7 @@
                 id="mata_pelajaran"
                 name="mata_pelajaran"
                 placeholder="Contoh: Matematika"
+                value="{{ old('mata_pelajaran') }}"
                 class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
               >
             </div>
@@ -160,23 +174,33 @@
             <div id="field-telepon" class="hidden">
               <label for="no_telepon" class="block text-sm font-medium text-gray-700 mb-1">No. Telepon</label>
               <input
-                type="tel"
-                id="no_telepon"
-                name="no_telepon"
-                placeholder="08123456789"
-                class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
-              >
+    type="tel"
+    id="no_telepon"
+    name="no_telepon"
+    placeholder="08123456789"
+    value="{{ old('no_telepon') }}"
+    class="w-full px-4 py-2.5 border border-gray-300 rounded-lg"
+>
+@error('no_telepon')
+    <p class="text-red-500 text-sm mt-1">
+        {{ $message }}
+    </p>
+@enderror
             </div>
 
             <!-- Field: NIM (untuk Siswa) -->
             <div id="field-nim" class="hidden">
               <label for="nim" class="block text-sm font-medium text-gray-700 mb-1">NIM</label>
               <input
-                type="text"
-                id="nim"
-                name="nim"
-                placeholder="Contoh: 2024001234"
-                class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                  type="text"
+                  id="nim"
+                  name="nim"
+                  value="{{ old('nim') }}"
+                  placeholder="Contoh: 2024001234"
+                  inputmode="numeric"
+                  pattern="[0-9]+"
+                  title="NIM hanya boleh berisi angka"
+                  class="w-full px-4 py-2.5 border border-gray-300 rounded-lg"
               >
             </div>
 
@@ -186,12 +210,19 @@
                 No. Handphone
               </label>
               <input
-                type="tel"
-                id="no_hp"
-                name="no_hp"
-                placeholder="08123456789"
-                class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
-              >
+    type="tel"
+    id="no_hp"
+    name="no_hp"
+    placeholder="08123456789"
+    value="{{ old('no_hp') }}"
+    class="w-full px-4 py-2.5 border border-gray-300 rounded-lg"
+>
+
+@error('no_hp')
+    <p class="text-red-500 text-sm mt-1">
+        {{ $message }}
+    </p>
+@enderror
             </div>
 
             <!-- Field: Alamat (untuk Siswa) -->
@@ -203,7 +234,7 @@
                 rows="3"
                 placeholder="Masukkan alamat lengkap"
                 class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition resize-none"
-              ></textarea>
+              >{{ old('alamat') }}</textarea>
             </div>
 
             <!-- Submit -->

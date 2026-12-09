@@ -55,7 +55,7 @@ class TagihanController extends Controller
                 }),
         ],
 
-        'jumlah' => 'required|numeric|min:0',
+        'jumlah' => 'required|numeric|min:1|max:999999999',
         'status' => 'required|in:Belum Lunas,Menunggu Pembayaran,Lunas',
     ], [
         'bulan.unique' => 'Tagihan untuk mahasiswa ini pada bulan tersebut sudah ada.',
@@ -103,10 +103,16 @@ class TagihanController extends Controller
                 ->ignore($id, 'idTagihan'),
         ],
 
-        'jumlah' => 'required|numeric|min:0',
+        'jumlah' => 'required|numeric|min:1|max:999999999',
         'status' => 'required|in:Belum Lunas,Menunggu Pembayaran,Lunas',
     ], [
-        'bulan.unique' => 'Tagihan untuk mahasiswa ini pada bulan tersebut sudah ada.',
+        [
+    'bulan.unique' => 'Tagihan untuk mahasiswa ini pada bulan tersebut sudah ada.',
+    'jumlah.required' => 'Jumlah tagihan wajib diisi.',
+    'jumlah.numeric' => 'Jumlah tagihan harus berupa angka.',
+    'jumlah.min' => 'Jumlah tagihan minimal Rp1.',
+    'jumlah.max' => 'Jumlah tagihan maksimal Rp999.999.999.',
+]
     ]);
 
     $tagihan = Tagihan::findOrFail($id);
