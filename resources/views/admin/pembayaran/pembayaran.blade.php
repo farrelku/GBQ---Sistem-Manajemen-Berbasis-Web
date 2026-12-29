@@ -139,42 +139,60 @@
                     <p class="text-sm text-slate-500 mt-1">Kelola riwayat pembayaran tagihan siswa</p>
                 </div>
 
-                <form action="{{ route('admin.pembayaran.pembayaran') }}" method="GET"
-                      class="flex items-center gap-2 w-full md:w-auto">
-                    <div class="relative flex-1 md:w-72">
-                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                      d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
-                            </svg>
-                        </div>
+               <form action="{{ route('admin.pembayaran.pembayaran') }}" method="GET"
+      class="flex flex-wrap items-center gap-2 flex-1 md:w-auto">
+    <div class="relative flex-1 md:w-72">
+        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+        </div>
 
-                        <input type="text"
-                               name="search"
-                               value="{{ request('search') }}"
-                               placeholder="Cari nama atau NIM..."
-                               class="w-full pl-10 pr-10 py-2.5 rounded-lg border border-slate-200
-                                      bg-white text-sm text-slate-700 placeholder-slate-400
-                                      focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
-                                      transition-all">
+        <input type="text"
+               name="search"
+               value="{{ request('search') }}"
+               placeholder="Cari nama atau email siswa..."
+               class="w-full pl-10 pr-10 py-2.5 rounded-lg border border-slate-200
+                      bg-white text-sm text-slate-700 placeholder-slate-400
+                      focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+                      transition-all">
 
-                        @if(request('search'))
-                            <a href="{{ route('admin.pembayaran.pembayaran') }}"
-                               class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                          d="M6 18L18 6M6 6l12 12"/>
-                                </svg>
-                            </a>
-                        @endif
-                    </div>
+        @if(request('search'))
+            <a href="{{ route('admin.pembayaran.pembayaran') }}"
+               class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </a>
+        @endif
+    </div>
 
-                    <button type="submit"
-                            class="px-4 py-2.5 rounded-lg bg-blue-500 text-white text-sm font-semibold
-                                   hover:bg-blue-600 transition-colors shadow-sm shadow-blue-500/30">
-                        Cari
-                    </button>
-                </form>
+    <!-- Filter Bulan & Tahun -->
+    <input type="month"
+           name="periode"
+           value="{{ request('periode') }}"
+           class="px-3 py-2.5 rounded-lg border border-slate-200 bg-white text-sm text-slate-700
+                  focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+
+    <!-- Filter Status -->
+    <select name="status"
+            class="px-3 py-2.5 rounded-lg border border-slate-200 bg-white text-sm text-slate-700
+                   focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+        <option value="">Semua Status</option>
+        <option value="Success"   {{ request('status') === 'Success'   ? 'selected' : '' }}>Lunas</option>
+        <option value="Pending"   {{ request('status') === 'Pending'   ? 'selected' : '' }}>Pending</option>
+        <option value="Failed"    {{ request('status') === 'Failed'    ? 'selected' : '' }}>Gagal</option>
+        <option value="Cancelled" {{ request('status') === 'Cancelled' ? 'selected' : '' }}>Dibatalkan</option>
+    </select>
+
+    <button type="submit"
+            class="px-4 py-2.5 rounded-lg bg-blue-500 text-white text-sm font-semibold
+                   hover:bg-blue-600 transition-colors shadow-sm shadow-blue-500/30">
+        Cari
+    </button>
+</form>
             </div>
 
             <!-- Card Tabel -->
@@ -186,7 +204,6 @@
                             <tr>
                                 <th class="px-6 py-4">No</th>
                                 <th class="px-6 py-4">Nama Siswa</th>
-                                <th class="px-6 py-4">NIM</th>
                                 <th class="px-6 py-4">Bulan</th>
                                 <th class="px-6 py-4">Jumlah</th>
                                 <th class="px-6 py-4">Tanggal</th>
@@ -205,11 +222,7 @@
                                     </td>
 
                                     <td class="px-6 py-4 font-medium">
-                                        {{ $item->tagihan->mahasiswa->nama ?? '-' }}
-                                    </td>
-
-                                    <td class="px-6 py-4">
-                                        {{ $item->tagihan->mahasiswa->nim ?? '-' }}
+                                        {{ $item->tagihan->siswa->nama ?? '-' }}
                                     </td>
 
                                     <td class="px-6 py-4">

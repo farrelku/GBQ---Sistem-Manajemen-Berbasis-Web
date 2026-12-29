@@ -27,17 +27,14 @@
         <!-- ================= SIDEBAR ================= -->
         <aside class="w-64 bg-slate-800 flex flex-col justify-between py-8 shrink-0 shadow-xl">
             <div>
-                <!-- Logo -->
-               <div class="px-6 mb-10 flex items-center gap-3">
+                <div class="px-6 mb-10 flex items-center gap-3">
                     <div class="w-12 h-12 flex items-center justify-center">
                         <img src="{{ asset('logo-gbq.png') }}" alt="Logo Griya Bintang Quran" class="w-full h-full object-contain">
                     </div>
                     <span class="text-white font-bold text-lg tracking-wide leading-tight">GBQ Extra Academy</span>
                 </div>
 
-                <!-- Navigation -->
                 <nav class="flex flex-col gap-1 px-3 text-slate-300 text-sm font-medium">
-                    <!-- Dashboard -->
                     <a href="{{ route('admin.dashboard') }}"
                        class="flex items-center gap-3 px-4 py-3 rounded-lg
                        {{ request()->routeIs('admin.dashboard')
@@ -50,7 +47,6 @@
                         Dashboard
                     </a>
 
-                    <!-- Mahasiswa -->
                     <a href="{{ route('admin.mahasiswa') }}"
                        class="flex items-center gap-3 px-4 py-3 rounded-lg
                        {{ request()->routeIs('admin.mahasiswa')
@@ -63,7 +59,6 @@
                         Siswa
                     </a>
 
-                    <!-- Guru (ACTIVE) -->
                      <a href="{{ route('admin.guru') }}"
                        class="flex items-center gap-3 px-4 py-3 rounded-lg
                        {{ request()->routeIs('admin.guru')
@@ -76,20 +71,18 @@
                         Guru
                     </a>
 
-                    <!-- Absensi -->
                      <a href="{{ route('admin.absensi') }}"
-   class="flex items-center gap-3 px-4 py-3 rounded-lg
-   {{ request()->routeIs('admin.absensi')
-        ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/30'
-        : 'text-slate-300 hover:bg-slate-700 hover:text-white transition-colors' }}">
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
-    </svg>
-    Absensi
-</a>
+                        class="flex items-center gap-3 px-4 py-3 rounded-lg
+                        {{ request()->routeIs('admin.absensi')
+                                ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/30'
+                                : 'text-slate-300 hover:bg-slate-700 hover:text-white transition-colors' }}">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                            </svg>
+                            Absensi
+                     </a>
 
-                    <!-- Tagihan -->
                     <a href="{{ route('admin.tagihan.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-700 hover:text-white transition-colors">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -98,8 +91,7 @@
                         Tagihan
                     </a>
 
-                    <!-- Pembayaran -->
-                    <a href="" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-700 hover:text-white transition-colors">
+                    <a href="{{ route('admin.pembayaran.pembayaran') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-700 hover:text-white transition-colors">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                   d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
@@ -107,8 +99,7 @@
                         Pembayaran
                     </a>
 
-                    <!-- Laporan -->
-                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-700 hover:text-white transition-colors">
+                    <a href="{{ route('laporan.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-700 hover:text-white transition-colors">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                   d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
@@ -118,7 +109,6 @@
                 </nav>
             </div>
 
-            <!-- Logout -->
             <div class="px-3">
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
@@ -148,10 +138,9 @@
                 </div>
 
                 <!-- Form Search -->
-                <form action="{{ route('admin.guru') }}" method="GET"
-                      class="flex items-center gap-2 w-full md:w-auto">
+                <form action="{{ route('admin.absensi') }}" method="GET"
+                      class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full md:w-auto">
                     <div class="relative flex-1 md:w-72">
-                        <!-- Icon Search -->
                         <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                             <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -162,15 +151,14 @@
                         <input type="text"
                                name="search"
                                value="{{ request('search') }}"
-                               placeholder="Cari nama, email, atau mata pelajaran..."
+                               placeholder="Cari nama atau email siswa..."
                                class="w-full pl-10 pr-10 py-2.5 rounded-lg border border-slate-200
                                       bg-white text-sm text-slate-700 placeholder-slate-400
                                       focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
                                       transition-all">
 
-                        <!-- Tombol Clear -->
                         @if(request('search'))
-                            <a href="{{ route('admin.guru') }}"
+                            <a href="{{ route('admin.absensi') }}"
                                class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -179,6 +167,17 @@
                             </a>
                         @endif
                     </div>
+
+                    <!-- Filter Status -->
+                    <select name="status"
+                            class="px-3 py-2.5 rounded-lg border border-slate-200 bg-white text-sm text-slate-700
+                                   focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <option value="">Semua Status</option>
+                        <option value="Hadir"  {{ request('status') === 'Hadir'  ? 'selected' : '' }}>Hadir</option>
+                        <option value="Izin"   {{ request('status') === 'Izin'   ? 'selected' : '' }}>Izin</option>
+                        <option value="Sakit"  {{ request('status') === 'Sakit'  ? 'selected' : '' }}>Sakit</option>
+                        <option value="Alpha"  {{ request('status') === 'Alpha'  ? 'selected' : '' }}>Alpha</option>
+                    </select>
 
                     <button type="submit"
                             class="px-4 py-2.5 rounded-lg bg-blue-500 text-white text-sm font-semibold
@@ -200,6 +199,7 @@
                 <tr>
                     <th class="px-6 py-4 font-semibold">No</th>
                     <th class="px-6 py-4 font-semibold">Nama Siswa</th>
+                    <th class="px-6 py-4 font-semibold">Email Siswa</th>
                     <th class="px-6 py-4 font-semibold">Guru</th>
                     <th class="px-6 py-4 font-semibold">Tanggal</th>
                     <th class="px-6 py-4 font-semibold">Status</th>
@@ -213,27 +213,26 @@
 
                     <tr class="hover:bg-slate-50 transition-colors">
 
-                        {{-- No --}}
                         <td class="px-6 py-4 text-slate-700">
                             {{ $loop->iteration }}
                         </td>
 
-                        {{-- Nama Siswa --}}
                         <td class="px-6 py-4 font-medium text-slate-800">
-                            {{ $item->mahasiswa->nama ?? '-' }}
+                            {{ $item->siswa->nama ?? '-' }}
                         </td>
 
-                        {{-- Guru --}}
+                        <td class="px-6 py-4 text-slate-700">
+                            {{ $item->siswa->user->email ?? '-' }}
+                        </td>
+
                         <td class="px-6 py-4 text-slate-700">
                             {{ $item->guru->user->nama ?? '-' }}
                         </td>
 
-                        {{-- Tanggal --}}
                         <td class="px-6 py-4 text-slate-700">
                             {{ $item->tanggal?->format('d-m-Y') ?? '-' }}
                         </td>
 
-                        {{-- Status --}}
                         <td class="px-6 py-4">
                             @if ($item->status === 'Hadir')
                                 <span class="px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">
@@ -254,7 +253,6 @@
                             @endif
                         </td>
 
-                        {{-- Aksi --}}
                         <td class="px-6 py-4">
                             <div class="flex items-center justify-center gap-2">
 
@@ -290,7 +288,7 @@
                 @empty
 
                     <tr>
-                        <td colspan="6"
+                        <td colspan="7"
                             class="px-6 py-10 text-center text-slate-500">
                             Belum ada data absensi.
                         </td>
@@ -304,7 +302,6 @@
 
     </div>
 
-    {{-- Pagination --}}
     <div class="px-6 py-4 border-t border-slate-100">
         {{ $absensi->links('pagination::bootstrap-5') }}
     </div>
@@ -312,7 +309,6 @@
 </div>
                 </div>
 
-                <!-- Pagination -->
                 <div class="px-6 py-4 border-t border-slate-100">
                        {{ $absensi->links('pagination::bootstrap-5') }}
                 </div>

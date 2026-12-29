@@ -137,7 +137,7 @@
                         <input type="text"
                                name="search"
                                value="{{ request('search') }}"
-                               placeholder="Cari nama, NIM, atau alamat..."
+                               placeholder="Cari nama atau email"
                                class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-200
                                       bg-white text-sm text-slate-700 placeholder-slate-400
                                       focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
@@ -180,20 +180,20 @@
                             <tr>
                                 <th class="px-6 py-4 font-semibold">No</th>
                                 <th class="px-6 py-4 font-semibold">Nama</th>
-                                <th class="px-6 py-4 font-semibold">NIM</th>
+                                <th class="px-6 py-4 font-semibold">Email</th>
                                 <th class="px-6 py-4 font-semibold">Alamat</th>
                                 <th class="px-6 py-4 font-semibold">No Telepon</th>
                                 <th class="px-6 py-4 font-semibold text-center">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
-                            @forelse ($mahasiswa as $item)
+                            @forelse ($siswa as $item)
                                 <tr class="hover:bg-slate-50 transition-colors">
                                     <td class="px-6 py-4 text-slate-700">
                                         {{ $loop->iteration }}
                                     </td>
                                     <td class="px-6 py-4 font-medium text-slate-800">{{ $item->nama }}</td>
-                                    <td class="px-6 py-4 text-slate-700">{{ $item->nim }}</td>
+                                    <td class="px-6 py-4 text-slate-700">{{ $item->user->email ?? '-' }}</td>
                                     <td class="px-6 py-4 text-slate-700">{{ $item->alamat }}</td>
                                     <td class="px-6 py-4 text-slate-700">{{ $item->no_hp }}</td>
                                     <td class="px-6 py-4">
@@ -224,7 +224,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="6" class="px-6 py-16 text-center">
+                                    <td colspan="7" class="px-6 py-16 text-center">
                                         <div class="flex flex-col items-center gap-2 text-slate-400">
                                             <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
@@ -247,7 +247,7 @@
 
                 <!-- Pagination -->
                 <div class="px-6 py-4 border-t border-slate-100">
-                    {{ $mahasiswa->links('pagination::bootstrap-5') }}
+                    {{ $siswa->links('pagination::bootstrap-5') }}
                 </div>
             </div>
 

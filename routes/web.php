@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -8,7 +7,7 @@ use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Hash;
 
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\MahasiswaController;
+
 use App\Http\Controllers\GuruController;
 use App\Http\Controllers\AbsensiController;
 use App\Http\Controllers\TagihanController;
@@ -17,19 +16,17 @@ use App\Http\Controllers\AbsensiSiswaController;
 use App\Http\Controllers\TagihanSiswaController;
 use App\Models\User;
 use App\Models\Guru;
-use App\Models\Mahasiswa;
+use App\Models\Siswa;
+use App\Http\Controllers\AbsensiGuruController;
+use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\SiswaController;
 
-// ========================================
-// HALAMAN AWAL
-// ========================================
 
 Route::get('/', function () {
     return redirect()->route('login');
 });
 
-// ========================================
-// LOGIN DAN REGISTER
-// ========================================
+
 
 Route::middleware('guest')->group(function () {
 
@@ -57,9 +54,7 @@ Route::middleware('guest')->group(function () {
 
 });
 
-// ========================================
-// DASHBOARD PENGARAH BERDASARKAN ROLE
-// ========================================
+
 
 Route::get('/dashboard', function (Request $request) {
 
@@ -82,29 +77,30 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::get('/admin/dashboard', function () {
 
-        $jumlahMahasiswa = Mahasiswa::count();
-        $jumlahGuru = Guru::count();
+    $jumlahSiswa = Siswa::count();
+    $jumlahGuru = Guru::count();
 
-        return view('admin.dashboard', compact(
-            'jumlahMahasiswa',
-            'jumlahGuru'
-        ));
+    return view('admin.dashboard', compact(
+        'jumlahSiswa',
+        'jumlahGuru'
+    ));
+
 
     })->name('admin.dashboard');
 
 
     // CRUD MAHASISWA
 
-    Route::get('/mahasiswa/admin', [MahasiswaController::class, 'index'])
+    Route::get('/mahasiswa/admin', [SiswaController::class, 'index'])
         ->name('admin.mahasiswa');
 
-    Route::get('/mahasiswa/{id}/edit', [MahasiswaController::class, 'edit'])
+    Route::get('/mahasiswa/{id}/edit', [SiswaController::class, 'edit'])
         ->name('admin.mahasiswa.edit');
 
-    Route::put('/mahasiswa/{id}/update', [MahasiswaController::class, 'update'])
+    Route::put('/mahasiswa/{id}/update', [SiswaController::class, 'update'])
         ->name('admin.mahasiswa.update');
 
-    Route::delete('/mahasiswa/{id}', [MahasiswaController::class, 'destroy'])
+    Route::delete('/mahasiswa/{id}', [SiswaController::class, 'destroy'])
         ->name('admin.mahasiswa.destroy');
 
 
@@ -167,6 +163,25 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/pembayaran/{id}/detail', [PembayaranController::class, 'detailTransaksi'])
         ->name('admin.pembayaran.detail');
 
+    // LAPORAN ADMIN
+Route::get('/admin/laporan', [LaporanController::class, 'index'])
+    ->name('laporan.index');
+
+Route::get('/laporan/absensi', [LaporanController::class, 'absensi'])
+    ->name('laporan.absensi');
+
+Route::get('/laporan/pembayaran', [LaporanController::class, 'pembayaran'])
+    ->name('laporan.pembayaran');
+
+// EXPORT PDF
+Route::get('/laporan/absensi/pdf', [LaporanController::class, 'exportAbsensi'])
+    ->name('laporan.absensi.pdf');
+
+
+
+Route::get('/laporan/pembayaran/pdf', [LaporanController::class, 'exportPembayaran'])
+    ->name('laporan.pembayaran.pdf');
+
 });
 
 
@@ -180,8 +195,27 @@ Route::middleware(['auth', 'role:guru'])->group(function () {
         return view('guru.dashboard');
     })->name('guru.dashboard');
 
-});
+    
+    // CRUD ABSENSI GURU
+// CRUD ABSENSI GURU
+Route::get('/guru/absensi', [AbsensiGuruController::class, 'index'])
+    ->name('guru.absensi');
 
+Route::get('/guru/absensi/create', [AbsensiGuruController::class, 'create'])
+    ->name('guru.absensi.create');
+
+Route::post('/guru/absensi', [AbsensiGuruController::class, 'store'])
+    ->name('guru.absensi.store');
+
+Route::get('/guru/absensi/{id}/edit', [AbsensiGuruController::class, 'edit'])
+    ->name('guru.absensi.edit');
+
+Route::put('/guru/absensi/{id}', [AbsensiGuruController::class, 'update'])
+    ->name('guru.absensi.update');
+
+Route::delete('/guru/absensi/{id}', [AbsensiGuruController::class, 'destroy'])
+    ->name('guru.absensi.destroy');
+});
 
 // ========================================
 // DASHBOARD SISWA
@@ -198,6 +232,10 @@ Route::middleware(['auth', 'role:siswa'])->group(function () {
 
     Route::get('/siswa/tagihan', [TagihanSiswaController::class, 'index'])
         ->name('siswa.tagihan.index');
+
+    Route::post('/siswa/pembayaran/{id}/uji-unknown',
+    [PembayaranController::class, 'ujiUnknown']
+)->name('siswa.pembayaran.ujiUnknown');
 
     // Membuat transaksi dan menampilkan halaman pembayaran
     Route::post(

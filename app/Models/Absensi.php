@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Absensi extends Model
 {
+    
     protected $table = 'absensi';
     protected $primaryKey = 'idAbsensi';
 
@@ -23,10 +24,10 @@ class Absensi extends Model
         'tanggal' => 'date',
     ];
 
-    public function mahasiswa(): BelongsTo
+    public function siswa(): BelongsTo
     {
         return $this->belongsTo(
-            Mahasiswa::class,
+            Siswa::class,
             'idMahasiswa',
             'idMahasiswa'
         );

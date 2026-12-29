@@ -2,13 +2,14 @@
 
 namespace App\Models;
 
+
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class Mahasiswa extends Model
+class Siswa extends Model
 {
-    protected $table = 'mahasiswa';
+    protected $table = 'siswa';
     protected $primaryKey = 'idMahasiswa';
 
     public $timestamps = false;
@@ -16,7 +17,6 @@ class Mahasiswa extends Model
     protected $fillable = [
         'id_user',
         'nama',
-        'nim',
         'alamat',
         'no_hp',
     ];

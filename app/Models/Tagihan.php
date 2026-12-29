@@ -16,6 +16,7 @@ class Tagihan extends Model
     protected $fillable = [
         'idMahasiswa',
         'bulan',
+        'tahun',
         'jumlah',
         'status',
     ];
@@ -24,10 +25,10 @@ class Tagihan extends Model
         'jumlah' => 'decimal:2',
     ];
 
-    public function mahasiswa(): BelongsTo
+    public function siswa(): BelongsTo
     {
         return $this->belongsTo(
-            Mahasiswa::class,
+            siswa::class,
             'idMahasiswa',
             'idMahasiswa'
         );

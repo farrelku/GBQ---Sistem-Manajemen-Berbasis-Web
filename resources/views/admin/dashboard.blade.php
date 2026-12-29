@@ -52,11 +52,11 @@
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                         Tagihan
                     </a>
-                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-700 hover:text-white transition-colors">
+                    <a href="{{ route('admin.pembayaran.pembayaran') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-700 hover:text-white transition-colors">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
                         Pembayaran
                     </a>
-                    <a href="" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-700 hover:text-white transition-colors">
+                    <a href="{{ route('laporan.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-700 hover:text-white transition-colors">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                         Laporan
                     </a>
@@ -124,10 +124,10 @@
                             <!-- Efek glow di belakang gambar -->
                             <div class="absolute inset-0 bg-blue-500 rounded-full blur-2xl opacity-40 scale-75 mb-10"></div>
                            <img
-    src="{{ asset('foto.png') }}"
-    alt="Ilustrasi Dashboard Admin"
-    class="relative z-10 w-auto max-w-[200px] md:max-w-[320px] h-auto max-h-[320px] object-contain drop-shadow-2xl rounded-b-none"
->
+                            src="{{ asset('foto.png') }}"
+                            alt="Ilustrasi Dashboard Admin"
+                            class="relative z-10 w-auto max-w-[200px] md:max-w-[320px] h-auto max-h-[320px] object-contain drop-shadow-2xl rounded-b-none"
+                        >
                         </div>
                     </div>
                 </div>
@@ -141,8 +141,8 @@
                             <div>
                                 <p class="text-sm font-medium text-slate-500 mb-1">Jumlah Siswa</p>
                                 <h3 class="text-3xl font-extrabold text-slate-800 tracking-tight">
-    {{ number_format($jumlahMahasiswa) }}
-</h3>
+                                    {{ number_format($jumlahSiswa) }}
+                                </h3>
                                 
                             </div>
                             <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center">
@@ -157,8 +157,8 @@
                             <div>
                                 <p class="text-sm font-medium text-slate-500 mb-1">Jumlah Guru</p>
                                <h3 class="text-3xl font-extrabold text-slate-800 tracking-tight">
-    {{ number_format($jumlahGuru) }}
-</h3>
+                                    {{ number_format($jumlahGuru) }}
+                                </h3>
                                 
                             </div>
                             <div class="w-16 h-16 bg-purple-50 rounded-2xl flex items-center justify-center">

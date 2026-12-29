@@ -26,25 +26,51 @@
                     <span class="text-white font-bold text-lg tracking-wide leading-tight">GBQ Extra Academy</span>
                 </div>
 
-                <nav class="flex flex-col gap-1 px-3 text-slate-300 text-sm font-medium">
-                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg bg-blue-600 text-white shadow-lg shadow-blue-600/30">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-                        Dashboard
-                    </a>
-                    <a href="{{ route('siswa.absensi.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-700 hover:text-white transition-colors">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-                        Absensi
-                    </a>
-                    <a href="{{ route('siswa.tagihan.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-700 hover:text-white transition-colors">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                        Tagihan
-                    </a>
-                    <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-700 hover:text-white transition-colors">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
-                        Pembayaran
-                    </a>
-                    
-                </nav>
+              <nav class="flex flex-col gap-1 px-3 text-slate-300 text-sm font-medium">
+
+    <!-- Dashboard -->
+    <a href="{{ route('siswa.dashboard') }}"
+       class="flex items-center gap-3 px-4 py-3 rounded-lg
+       {{ request()->routeIs('siswa.dashboard')
+            ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/30'
+            : 'text-slate-300 hover:bg-slate-700 hover:text-white transition-colors' }}">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+        </svg>
+        Dashboard
+    </a>
+
+    <!-- Absensi -->
+    <a href="{{ route('siswa.absensi.index') }}"
+       class="flex items-center gap-3 px-4 py-3 rounded-lg
+       {{ request()->routeIs('siswa.absensi.*')
+            ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/30'
+            : 'text-slate-300 hover:bg-slate-700 hover:text-white transition-colors' }}">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+        </svg>
+        Absensi
+    </a>
+
+    <!-- Tagihan -->
+    <a href="{{ route('siswa.tagihan.index') }}"
+       class="flex items-center gap-3 px-4 py-3 rounded-lg
+       {{ request()->routeIs('siswa.tagihan.*')
+            ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/30'
+            : 'text-slate-300 hover:bg-slate-700 hover:text-white transition-colors' }}">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+        Tagihan
+    </a>
+
+    <!-- Pembayaran -->
+    
+
+</nav>
             </div>
 
             <div class="px-3">
@@ -65,13 +91,15 @@
             
             <!-- Top Bar -->
             <header class="bg-white border-b border-slate-200 px-8 py-4 flex justify-between items-center sticky top-0 z-10">
-                <div>
-                    <h1 class="text-xl font-bold text-slate-800">Welcome, Admin</h1>
+               <div>
+                    <h1 class="text-xl font-bold text-slate-800">
+                        Welcome, {{ auth()->user()->nama }}
+                    </h1>
                     <p class="text-sm text-slate-500">Berikut adalah ringkasan data hari ini</p>
                 </div>
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center text-white font-semibold">
-                        A
+                        {{ strtoupper(substr(auth()->user()->nama, 0, 1)) }}
                     </div>
                 </div>
             </header>
@@ -96,10 +124,10 @@
                         <!-- Kiri: Teks -->
                         <div class="text-white space-y-4 pb-8 md:pb-12">
                             <h2 class="text-3xl md:text-4xl lg:text-[42px] font-bold leading-tight tracking-tight">
-                               Selamat Datang di <br class="hidden md:block"> Dashboard Admin!
+                               Selamat Datang di <br class="hidden md:block"> Dashboard!
                             </h2>
                             <p class="text-blue-100 text-base md:text-lg leading-relaxed max-w-lg">
-                                Kelola data siswa, guru, absensi, dan pembayaran dengan mudah dalam satu platform.
+                               Akses jadwal, absensi, materi, dan tagihan pembayaranmu dengan mudah dalam satu platform
                             </p>
                         </div>
 

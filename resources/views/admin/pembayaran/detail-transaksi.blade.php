@@ -152,7 +152,7 @@
                         <input type="text"
                                name="search"
                                value="{{ request('search') }}"
-                               placeholder="Cari nama atau NIM..."
+                               placeholder="Cari nama atau no telepon"
                                class="w-full pl-10 pr-10 py-2.5 rounded-lg border border-slate-200
                                       bg-white text-sm text-slate-700 placeholder-slate-400
                                       focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
@@ -185,7 +185,6 @@
         <tr>
             <th class="px-6 py-4">No</th>
             <th class="px-6 py-4">Nama Siswa</th>
-            <th class="px-6 py-4">NIM</th>
             <th class="px-6 py-4">Bulan Tagihan</th>
             <th class="px-6 py-4">Jumlah</th>
             <th class="px-6 py-4">Tanggal Transaksi</th>

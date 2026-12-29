@@ -188,22 +188,6 @@
 @enderror
             </div>
 
-            <!-- Field: NIM (untuk Siswa) -->
-            <div id="field-nim" class="hidden">
-              <label for="nim" class="block text-sm font-medium text-gray-700 mb-1">NIM</label>
-              <input
-                  type="text"
-                  id="nim"
-                  name="nim"
-                  value="{{ old('nim') }}"
-                  placeholder="Contoh: 2024001234"
-                  inputmode="numeric"
-                  pattern="[0-9]+"
-                  title="NIM hanya boleh berisi angka"
-                  class="w-full px-4 py-2.5 border border-gray-300 rounded-lg"
-              >
-            </div>
-
             <!-- Field: No HP (untuk Siswa) -->
             <div id="field-no_hp" class="hidden">
               <label for="no_hp" class="block text-sm font-medium text-gray-700 mb-1">
@@ -273,19 +257,16 @@ function updateForm() {
     const fieldNama = document.getElementById('field-nama');
     const fieldMapel = document.getElementById('field-mapel');
     const fieldTelepon = document.getElementById('field-telepon');
-    const fieldNim = document.getElementById('field-nim');
-     const fieldNoHp = document.getElementById('field-no_hp');
+    const fieldNoHp = document.getElementById('field-no_hp');
     const fieldAlamat = document.getElementById('field-alamat');
-   
 
     // Sembunyikan semua field
     [
         fieldNama,
         fieldMapel,
         fieldTelepon,
-        fieldNim,
-        fieldAlamat,
-        fieldNoHp
+        fieldNoHp,
+        fieldAlamat
     ].forEach(el => {
         el.classList.add('hidden');
     });
@@ -295,20 +276,18 @@ function updateForm() {
         'nama',
         'mata_pelajaran',
         'no_telepon',
-        'nim',
-        'alamat',
-        'no_hp'
+        'no_hp',
+        'alamat'
     ].forEach(id => {
         document.getElementById(id).removeAttribute('required');
     });
 
     // ADMIN
-    // ADMIN
-if (role === 'admin') {
-    fieldNama.classList.remove('hidden');
+    if (role === 'admin') {
+        fieldNama.classList.remove('hidden');
 
-    document.getElementById('nama').setAttribute('required', '');
-}
+        document.getElementById('nama').setAttribute('required', '');
+    }
 
     // GURU
     else if (role === 'guru') {
@@ -324,15 +303,12 @@ if (role === 'admin') {
     // SISWA
     else if (role === 'siswa') {
         fieldNama.classList.remove('hidden');
-        fieldNim.classList.remove('hidden');
         fieldAlamat.classList.remove('hidden');
         fieldNoHp.classList.remove('hidden');
 
         document.getElementById('nama').setAttribute('required', '');
-        document.getElementById('nim').setAttribute('required', '');
         document.getElementById('no_hp').setAttribute('required', '');
         document.getElementById('alamat').setAttribute('required', '');
-        
     }
 }
 

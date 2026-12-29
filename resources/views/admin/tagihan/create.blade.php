@@ -45,7 +45,7 @@
 
                             <option value="">Cari nama atau NIM</option>
 
-                            @foreach ($mahasiswa as $item)
+                            @foreach ($siswa as $item)
 
                                 <option
                                     value="{{ $item->idMahasiswa }}"

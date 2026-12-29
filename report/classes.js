@@ -1,0 +1,130 @@
+var classes = [
+    {
+        "name": "App\\Http\\Controllers\\PembayaranController",
+        "interface": false,
+        "abstract": false,
+        "final": false,
+        "methods": [
+            {
+                "name": "__construct",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "namaBulanDariAngka",
+                "role": null,
+                "public": false,
+                "private": true,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "index",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "show",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "bayar",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "cekStatus",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            },
+            {
+                "name": "detailTransaksi",
+                "role": null,
+                "public": true,
+                "private": false,
+                "_type": "Hal\\Metric\\FunctionMetric"
+            }
+        ],
+        "nbMethodsIncludingGettersSetters": 7,
+        "nbMethods": 7,
+        "nbMethodsPrivate": 1,
+        "nbMethodsPublic": 6,
+        "nbMethodsGetter": 0,
+        "nbMethodsSetters": 0,
+        "wmc": 44,
+        "ccn": 38,
+        "ccnMethodMax": 32,
+        "externals": [
+            "App\\Http\\Controllers\\Controller",
+            "Illuminate\\Http\\Request",
+            "App\\Models\\Pembayaran",
+            "App\\Models\\Pembayaran",
+            "App\\Models\\Tagihan",
+            "Illuminate\\Support\\Facades\\Auth",
+            "Illuminate\\Support\\Facades\\Auth",
+            "App\\Models\\Pembayaran",
+            "Midtrans\\Snap",
+            "App\\Models\\Pembayaran",
+            "Illuminate\\Support\\Facades\\Log",
+            "App\\Models\\Pembayaran",
+            "Illuminate\\Support\\Facades\\Auth",
+            "Exception",
+            "Midtrans\\Transaction",
+            "Illuminate\\Support\\Facades\\Log",
+            "Exception",
+            "App\\Models\\Pembayaran",
+            "Illuminate\\Support\\Carbon",
+            "App\\Models\\Tagihan",
+            "Illuminate\\Support\\Facades\\DB",
+            "Illuminate\\Support\\Facades\\Log",
+            "App\\Models\\Pembayaran"
+        ],
+        "parents": [
+            "App\\Http\\Controllers\\Controller"
+        ],
+        "implements": [],
+        "lcom": 6,
+        "length": 458,
+        "vocabulary": 144,
+        "volume": 3283.83,
+        "difficulty": 14.35,
+        "effort": 47121.66,
+        "level": 0.07,
+        "bugs": 1.09,
+        "time": 2618,
+        "intelligentContent": 228.84,
+        "number_operators": 111,
+        "number_operands": 347,
+        "number_operators_unique": 11,
+        "number_operands_unique": 133,
+        "cloc": 33,
+        "loc": 187,
+        "lloc": 154,
+        "mi": 52.84,
+        "mIwoC": 22.55,
+        "commentWeight": 30.29,
+        "kanDefect": 1.27,
+        "relativeStructuralComplexity": 2025,
+        "relativeDataComplexity": 0.39,
+        "relativeSystemComplexity": 2025.39,
+        "totalStructuralComplexity": 14175,
+        "totalDataComplexity": 2.72,
+        "totalSystemComplexity": 14177.72,
+        "package": "App\\Http\\Controllers\\",
+        "pageRank": 1,
+        "afferentCoupling": 0,
+        "efferentCoupling": 11,
+        "instability": 1,
+        "violations": {}
+    }
+]

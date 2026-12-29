@@ -91,6 +91,15 @@
             </div>
           @endif
 
+          @if (session('success'))
+    <div class="bg-green-50 border border-green-300 text-green-700 px-4 py-3 rounded-lg mb-4">
+        <div class="flex items-center gap-2">
+            <span class="font-bold">✓</span>
+            <span>{{ session('success') }}</span>
+        </div>
+    </div>
+@endif
+
           <!-- Form -->
           <form action="{{ route('proseslogin') }}" method="POST" class="space-y-5">
             @csrf

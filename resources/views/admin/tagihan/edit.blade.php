@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -15,6 +14,18 @@
 </head>
 
 <body>
+
+@php
+    $bulanAngkaMap = [
+        'Januari' => '01', 'Februari' => '02', 'Maret' => '03',
+        'April' => '04', 'Mei' => '05', 'Juni' => '06',
+        'Juli' => '07', 'Agustus' => '08', 'September' => '09',
+        'Oktober' => '10', 'November' => '11', 'Desember' => '12',
+    ];
+    $periodeLama = $tagihan->tahun && isset($bulanAngkaMap[$tagihan->bulan])
+        ? $tagihan->tahun . '-' . $bulanAngkaMap[$tagihan->bulan]
+        : '';
+@endphp
 
 <div class="container mt-5">
     <div class="row justify-content-center">
@@ -45,15 +56,15 @@
                             required
                         >
 
-                            <option value="">Cari nama atau NIM...</option>
+                            <option value="">Cari nama mahasiswa...</option>
 
-                            @foreach ($mahasiswa as $item)
+                            @foreach ($siswa as $item)
 
                                 <option
                                     value="{{ $item->idMahasiswa }}"
                                     {{ old('idMahasiswa', $tagihan->idMahasiswa) == $item->idMahasiswa ? 'selected' : '' }}
                                 >
-                                    {{ $item->nama }} - {{ $item->nim }}
+                                    {{ $item->nama }}
                                 </option>
 
                             @endforeach
@@ -75,15 +86,15 @@
                             name="bulan"
                             id="bulan"
                             class="form-control"
-                            value="{{ old('bulan', $tagihan->bulan) }}"
+                            value="{{ old('bulan', $periodeLama) }}"
                             required
                         >
 
                         @error('bulan')
-    <div class="text-danger mt-1">
-        {{ $message }}
-    </div>
-@enderror
+                            <div class="text-danger mt-1">
+                                {{ $message }}
+                            </div>
+                        @enderror
 
                     </div>
 
@@ -96,15 +107,17 @@
                         </label>
 
                         <input
-                            type="number"
+                            type="text"
                             name="jumlah"
                             id="jumlah"
                             class="form-control"
-                            value="{{ old('jumlah', number_format((float) $tagihan->jumlah, 0, ',', '.')) }}"
-                            min="0"
-                            step="0.01"
+                            value="{{ old('jumlah') ? number_format((float) old('jumlah'), 0, ',', '.') : number_format((float) $tagihan->jumlah, 0, ',', '.') }}"
                             required
                         >
+
+                        @error('jumlah')
+                            <div class="text-danger mt-1">{{ $message }}</div>
+                        @enderror
 
                     </div>
 
@@ -176,14 +189,26 @@
 <script src="https://cdn.jsdelivr.net/npm/tom-select@2.4.3/dist/js/tom-select.complete.min.js"></script>
 
 <script>
-
-    // Search Mahasiswa
     new TomSelect('#idMahasiswa', {
-        placeholder: 'Cari nama atau NIM...',
+        placeholder: 'Cari nama siswa...',
         allowEmptyOption: true,
         create: false
     });
+</script>
 
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const nominal = document.getElementById('jumlah');
+
+    nominal.addEventListener('input', function () {
+        let angka = this.value.replace(/\D/g, '');
+        this.value = angka ? new Intl.NumberFormat('id-ID').format(angka) : '';
+    });
+
+    nominal.form.addEventListener('submit', function () {
+        nominal.value = nominal.value.replace(/\D/g, '');
+    });
+});
 </script>
 
 </body>

@@ -27,10 +27,10 @@ class User extends Authenticatable
         'remember_token',
     ];
 
-    public function mahasiswa()
+    public function siswa()
     {
         return $this->hasOne(
-            Mahasiswa::class,
+            Siswa::class,
             'id_user',
             'id'
         );

@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - Guru</title>
+
+    
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -35,62 +37,50 @@
                     <span class="text-white font-bold text-lg tracking-wide leading-tight">GBQ Extra Academy</span>
                 </div>
 
-                <!-- Navigation -->
                 <nav class="flex flex-col gap-1 px-3 text-slate-300 text-sm font-medium">
-                    <!-- Dashboard -->
-                    <a href="{{ route('admin.dashboard') }}"
-                       class="flex items-center gap-3 px-4 py-3 rounded-lg
-                       {{ request()->routeIs('admin.dashboard')
-                            ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/30'
-                            : 'text-slate-300 hover:bg-slate-700 hover:text-white transition-colors' }}">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                  d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
-                        </svg>
-                        Dashboard
-                    </a>
 
-        
+                <!-- Dashboard -->
+                <a href="{{ route('siswa.dashboard') }}"
+                class="flex items-center gap-3 px-4 py-3 rounded-lg
+                {{ request()->routeIs('siswa.dashboard')
+                        ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/30'
+                        : 'text-slate-300 hover:bg-slate-700 hover:text-white transition-colors' }}">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    Dashboard
+                </a>
 
-                 
+                <!-- absensi -->
+                <a href="{{ route('siswa.absensi.index') }}"
+                class="flex items-center gap-3 px-4 py-3 rounded-lg
+                {{ request()->routeIs('siswa.absensi.*')
+                        ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/30'
+                        : 'text-slate-300 hover:bg-slate-700 hover:text-white transition-colors' }}">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                    </svg>
+                    Absensi
+                </a>
 
-                    <!-- Absensi -->
-                     <a href="{{ route('siswa.absensi.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-700 hover:text-white transition-colors">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                        </svg>
-                        Tagihan
-                    </a>
+                <!-- Tagihan -->
+                <a href="{{ route('siswa.tagihan.index') }}"
+                class="flex items-center gap-3 px-4 py-3 rounded-lg
+                {{ request()->routeIs('siswa.tagihan.*')
+                        ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/30'
+                        : 'text-slate-300 hover:bg-slate-700 hover:text-white transition-colors' }}">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    Tagihan
+                </a>
 
-                    <!-- Tagihan -->
-                       <a href="{{ route('siswa.tagihan.index') }}"
-                        class="flex items-center gap-3 px-4 py-3 rounded-lg
-                        {{ request()->routeIs('admin.absensi')
-                                ? 'bg-blue-500 text-white shadow-lg shadow-blue-500/30'
-                                : 'text-slate-300 hover:bg-slate-700 hover:text-white transition-colors' }}">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
-                            </svg>
-                            Absensi
-                        </a>
+                <!-- Pembayaran -->
 
-                 
-
-                          
-
-                    <!-- Pembayaran -->
-                    <a href="" class="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-700 hover:text-white transition-colors">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                  d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
-                        </svg>
-                        Pembayaran
-                    </a>
-
-                   
-                </nav>
+</nav>
             </div>
 
             <!-- Logout -->
@@ -119,6 +109,31 @@
             <div class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
                     <h1 class="text-2xl font-bold text-slate-800">Tagihan Siswa</h1>
+
+                    {{-- Notifikasi --}}
+@if (session('success'))
+    <div style="background:#dcfce7; color:#166534; padding:12px; border-radius:8px; margin-bottom:15px;">
+        {{ session('success') }}
+    </div>
+@endif
+
+@if (session('error'))
+    <div style="background:#fee2e2; color:#991b1b; padding:12px; border-radius:8px; margin-bottom:15px;">
+        {{ session('error') }}
+    </div>
+@endif
+
+@if (session('info'))
+    <div style="background:#dbeafe; color:#1e40af; padding:12px; border-radius:8px; margin-bottom:15px;">
+        {{ session('info') }}
+    </div>
+@endif
+
+@if (session('warning'))
+    <div style="background:#fef3c7; color:#92400e; padding:12px; border-radius:8px; margin-bottom:15px;">
+        {{ session('warning') }}
+    </div>
+@endif
                     <p class="text-sm text-slate-500 mt-1">Data Tagihan Siswa</p>
                 </div>
 
