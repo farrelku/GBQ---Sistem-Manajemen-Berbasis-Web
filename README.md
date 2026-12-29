@@ -1,4 +1,17 @@
-# Griya Bintang Quran
+# GBQ EXTRA ACADEMY
+
+---
+
+## 📚 Dokumentasi Proyek
+
+Dokumentasi perancangan dan pengujian Sistem Informasi Griya Bintang Quran dapat diakses melalui tautan berikut:
+
+| Dokumen | Deskripsi | Link |
+|---------|-----------|------|
+| SKPL | Spesifikasi Kebutuhan Perangkat Lunak, berisi kebutuhan dan perancangan sistem. | [Lihat Dokumen SKPL](SKPL/) |
+| DUPL | Dokumen Uji Perangkat Lunak, berisi dokumentasi skenario dan hasil pengujian sistem. | [Lihat Dokumen DUPL](dupl/) |
+
+---
 
 Sistem Informasi Griya Bintang Quran merupakan aplikasi berbasis web yang dikembangkan untuk membantu proses pengelolaan data mahasiswa/siswa, guru, absensi, tagihan, pembayaran, dan laporan secara terintegrasi.
 
